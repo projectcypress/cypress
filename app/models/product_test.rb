@@ -343,6 +343,16 @@ class ProductTest
     false
   end
 
+  def eh_submission_program
+    if !APP_CONSTANTS['oqr_measures'].intersection(measure_ids).blank?
+      'HQR_OQR'
+    elsif !APP_CONSTANTS['rehqr_measures'].intersection(measure_ids).blank?
+      'HQR_REHQR'
+    else
+      'HQR_IQR'
+    end
+  end
+
   # A measure test has a C1 Task if the product has C1 criteria, or C3 criteria with EH measures
   def c1_task?
     product.c1_test || (product.c3_test && eh_measures?)

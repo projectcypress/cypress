@@ -17,6 +17,8 @@ class C3Cat1Task < Task
   def cms_program_validator
     if !APP_CONSTANTS['oqr_measures'].intersection(measure_ids).blank?
       ::Validators::ProgramValidator.new(['HQR_OQR'])
+    elsif !APP_CONSTANTS['rehqr_measures'].intersection(measure_ids).blank?
+      ::Validators::ProgramValidator.new(['HQR_REHQR'])
     elsif product_test.hybrid_measures?
       ::Validators::ProgramValidator.new(['HQR_IQR'])
     else
