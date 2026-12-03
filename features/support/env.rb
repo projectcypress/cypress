@@ -55,30 +55,34 @@ require 'axe-cucumber-steps'
 #   Capybara::Poltergeist::Driver.new(app, phantomjs: Phantomjs.path)
 # end
 
-def default_drivers
-  if ENV['IN_BROWSER']
-    # On demand: non-headless tests via Selenium/WebDriver
-    # To run the scenarios in browser (default: Firefox), use the following command line:
-    # IN_BROWSER=true bundle exec cucumber
-    # or (to have a pause of 1 second between each step):
-    # IN_BROWSER=true PAUSE=1 bundle exec cucumber
-    Capybara.default_driver = :selenium_chrome
-  elsif ENV['CI'] == 'true'
-    Capybara.register_driver :headless_chrome do |app|
-      options = Selenium::WebDriver::Chrome::Options.new
-      options.add_argument '--headless=new'
-      options.add_argument '--no-sandbox'
-      options.add_argument '--disable-dev-shm-usage'
+if ENV['CI'] == 'true'
+  Capybara.register_driver :headless_chrome do |app|
+    options = Selenium::WebDriver::Chrome::Options.new
+    options.add_argument '--headless=new'
+    options.add_argument '--no-sandbox'
+    options.add_argument '--disable-dev-shm-usage'
 
-      Capybara::Selenium::Driver.new app, browser: :chrome, options:
+    Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+  end
+end
+
+def default_drivers
+  driver =
+    if ENV['IN_BROWSER']
+      :selenium_chrome
+    elsif ENV['CI'] == 'true'
+      :headless_chrome
+    else
+      :selenium_headless
     end
 
-    Capybara.default_driver    = :headless_chrome
-    Capybara.javascript_driver = :headless_chrome
-  else
-    Capybara.default_driver    = :selenium_headless
-    Capybara.javascript_driver = :selenium_headless
-  end
+  Capybara.default_driver = driver
+  Capybara.javascript_driver = driver
+  Capybara.use_default_driver
+end
+
+def setup_accessabilty
+  Capybara.use_default_driver
 end
 
 Mongoid.logger.level = Logger::INFO
@@ -157,10 +161,6 @@ def wait_for_all_delayed_jobs_to_run
   Delayed::Job.each do |delayed_job|
     Delayed::Worker.new.run(delayed_job)
   end
-end
-
-def setup_accessabilty
-  Capybara.default_driver = :selenium_chrome_headless
 end
 
 Before do
