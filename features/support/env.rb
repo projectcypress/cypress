@@ -61,6 +61,22 @@ Capybara.register_driver :headless_chrome do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
 
+def resolved_driver
+  if ENV['IN_BROWSER']
+    :selenium_chrome
+  elsif ENV['CI'] == 'true'
+    :headless_chrome
+  else
+    :selenium_headless
+  end
+end
+
+def configure_default_drivers!
+  driver = resolved_driver
+  Capybara.default_driver = driver
+  Capybara.javascript_driver = driver
+end
+
 module SafeCapybaraSeleniumReset
   def reset!
     super
@@ -85,31 +101,21 @@ end
 
 Capybara::Selenium::Driver.prepend(SafeCapybaraSeleniumReset)
 
-def resolved_driver
-  if ENV['IN_BROWSER']
-    :selenium_chrome
-  elsif ENV['CI'] == 'true'
-    :headless_chrome
-  else
-    :selenium_headless
-  end
-end
-
+# These are called from step definitions.
+# Do not switch drivers mid-scenario.
 def default_drivers
-  driver = resolved_driver
-  Capybara.default_driver = driver
-  Capybara.javascript_driver = driver
-  Capybara.use_default_driver
+  nil
 end
 
 def setup_accessabilty
-  Capybara.use_default_driver
+  nil
 end
 
-default_drivers
+configure_default_drivers!
 
 Capybara.server = :puma, { Silent: true }
 Capybara.default_max_wait_time = 15
+Capybara.asset_host = 'http://localhost:3000'
 
 ActionController::Base.allow_rescue = false
 
@@ -120,8 +126,6 @@ rescue NameError
 end
 
 Cucumber::Rails::Database.javascript_strategy = :truncation
-
-Capybara.asset_host = 'http://localhost:3000'
 
 def wait_for_all_delayed_jobs_to_run
   sleep(1)
@@ -140,8 +144,4 @@ Before do
 
   FactoryBot.create(:static_bundle)
   FactoryBot.create(:bundle)
-end
-
-After do
-  Capybara.use_default_driver
 end
