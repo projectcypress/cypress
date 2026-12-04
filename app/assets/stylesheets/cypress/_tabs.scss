@@ -40,8 +40,10 @@ $tab-font-color: #212121;
   }
 }
 
-.ui-widget-content a {
-  color: $link-color;
+.ui-widget-content a.btn-outline-secondary:where(
+  :not(:hover, :focus-visible, :active, .active, .show, .disabled)
+) {
+  color: var(--bs-btn-color);
 }
 
 /////////////////////
