@@ -77,30 +77,6 @@ def configure_default_drivers!
   Capybara.javascript_driver = driver
 end
 
-module SafeCapybaraSeleniumReset
-  def reset!
-    super
-  rescue Selenium::WebDriver::Error::InvalidArgumentError => e
-    raise unless e.message.include?('* is not a valid URL')
-
-    begin
-      @browser&.quit
-    rescue StandardError
-    ensure
-      @browser = nil
-    end
-  rescue Selenium::WebDriver::Error::WebDriverError, Errno::ECONNREFUSED, IOError
-    begin
-      @browser&.quit
-    rescue StandardError
-    ensure
-      @browser = nil
-    end
-  end
-end
-
-Capybara::Selenium::Driver.prepend(SafeCapybaraSeleniumReset)
-
 # These are called from step definitions.
 # Do not switch drivers mid-scenario.
 def default_drivers
