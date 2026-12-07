@@ -335,7 +335,7 @@ class ProductTest
 
   def submission_program
     if eh_measures?
-      return APP_CONSTANTS['oqr_measures'].intersection(measure_ids).blank? ? 'HQR_IQR' : 'HQR_OQR'
+      return eh_submission_program
     elsif ep_measures?
       return 'MIPS_INDIV'
     end
