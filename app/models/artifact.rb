@@ -15,6 +15,7 @@ class Artifact
   field :content_type, type: String
   field :file_size, type: Integer
 
+  validates :file, presence: true, on: :create
   validate :correct_file_type
 
   before_save :update_asset_attributes
