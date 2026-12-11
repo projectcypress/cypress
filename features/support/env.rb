@@ -8,6 +8,7 @@
 module Warning
   class << self
     alias __orig_warn warn
+
     def warn(msg)
       return if msg.include?('mustache/generator.rb') &&
                 msg.include?('literal string will be frozen in the future')
@@ -18,7 +19,6 @@ module Warning
 end
 
 require 'simplecov'
-# require 'phantomjs'
 SimpleCov.start 'rails'
 
 module SimpleCov
@@ -46,111 +46,62 @@ ENV['CUCUMBER'] = 'true'
 
 require 'cucumber/rails'
 require 'capybara/cucumber'
-require 'capybara/poltergeist'
-require 'capybara/accessible'
-
 require 'axe-cucumber-steps'
-
-# Capybara.register_driver :poltergeist do |app|
-#   Capybara::Poltergeist::Driver.new(app, phantomjs: Phantomjs.path)
-# end
-
-def default_drivers
-  if ENV['IN_BROWSER']
-    # On demand: non-headless tests via Selenium/WebDriver
-    # To run the scenarios in browser (default: Firefox), use the following command line:
-    # IN_BROWSER=true bundle exec cucumber
-    # or (to have a pause of 1 second between each step):
-    # IN_BROWSER=true PAUSE=1 bundle exec cucumber
-    Capybara.default_driver = :selenium_chrome
-  elsif ENV['CI'] == 'true'
-    Capybara.register_driver :headless_chrome do |app|
-      options = Selenium::WebDriver::Chrome::Options.new
-      options.add_argument '--headless=new'
-      options.add_argument '--no-sandbox'
-      options.add_argument '--disable-dev-shm-usage'
-
-      Capybara::Selenium::Driver.new app, browser: :chrome, options:
-    end
-
-    Capybara.default_driver    = :headless_chrome
-    Capybara.javascript_driver = :headless_chrome
-  else
-    Capybara.default_driver    = :selenium_headless
-    Capybara.javascript_driver = :selenium_headless
-  end
-end
 
 Mongoid.logger.level = Logger::INFO
 Mongo::Logger.logger.level = Logger::INFO
 
-default_drivers
+Capybara.register_driver :headless_chrome do |app|
+  options = Selenium::WebDriver::Chrome::Options.new
+  options.add_argument '--headless=new'
+  options.add_argument '--no-sandbox'
+  options.add_argument '--disable-dev-shm-usage'
+  options.add_argument '--window-size=1200,800'
+
+  Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+end
+
+def resolved_driver
+  if ENV['IN_BROWSER']
+    :selenium_chrome
+  elsif ENV['CI'] == 'true'
+    :headless_chrome
+  else
+    :selenium_headless
+  end
+end
+
+def configure_default_drivers!
+  driver = resolved_driver
+  Capybara.default_driver = driver
+  Capybara.javascript_driver = driver
+end
+
+# These are called from step definitions.
+# Do not switch drivers mid-scenario.
+def default_drivers
+  nil
+end
+
+def setup_accessabilty
+  nil
+end
+
+configure_default_drivers!
 
 Capybara.server = :puma, { Silent: true }
 Capybara.default_max_wait_time = 15
-# Capybara.ignore_hidden_elements = false
+Capybara.asset_host = 'http://localhost:3000'
 
-# Capybara defaults to CSS3 selectors rather than XPath.
-# If you'd prefer to use XPath, just uncomment this line and adjust any
-# selectors in your step definitions to use the XPath syntax.
-# Capybara.default_selector = :xpath
-
-# By default, any exception happening in your Rails application will bubble up
-# to Cucumber so that your scenario will fail. This is a different from how
-# your application behaves in the production environment, where an error page will
-# be rendered instead.
-#
-# Sometimes we want to override this default behaviour and allow Rails to rescue
-# exceptions and display an error page (just like when the app is running in production).
-# Typical scenarios where you want to do this is when you test your error pages.
-# There are two ways to allow Rails to rescue exceptions:
-#
-# 1) Tag your scenario (or feature) with @allow-rescue
-#
-# 2) Set the value below to true. Beware that doing this globally is not
-# recommended as it will mask a lot of errors for you!
-#
 ActionController::Base.allow_rescue = false
 
-# Remove/comment out the lines below if your app doesn't have a database.
-# For some databases (like MongoDB and CouchDB) you may need to use :truncation instead.
 begin
   DatabaseCleaner[:mongoid].strategy = :deletion
 rescue NameError
   raise 'You need to add database_cleaner to your Gemfile (in the :test group) if you wish to use it.'
 end
 
-# You may also want to configure DatabaseCleaner to use different strategies for certain features and scenarios.
-# See the DatabaseCleaner documentation for details. Example:
-#
-#   Before('@no-txn,@selenium,@culerity,@celerity,@javascript') do
-#     # { except: [:widgets] } may not do what you expect here
-#     # as Cucumber::Rails::Database.javascript_strategy overrides
-#     # this setting.
-#     DatabaseCleaner.strategy = :truncation
-#   end
-#
-#   Before('not @no-txn', 'not @selenium', 'not @culerity', 'not @celerity', 'not @javascript') do
-#     DatabaseCleaner.strategy = :transaction
-#   end
-#
-
-# Possible values are :truncation and :transaction
-# The :transaction strategy is faster, but might give you threading problems.
-# See https://github.com/cucumber/cucumber-rails/blob/master/features/choose_javascript_database_strategy.feature
 Cucumber::Rails::Database.javascript_strategy = :truncation
-
-# to allow CSS and Javascript to be loaded when we use save_and_open_page, the
-# development server must be running at localhost:3000 as specified below or
-# wherever you want. See original issue here:
-# https://github.com/jnicklas/capybara/pull/609
-# and final resolution here:
-# https://github.com/jnicklas/capybara/pull/958
-Capybara.asset_host = 'http://localhost:3000'
-
-# # # # # # # # # # #
-#   H E L P E R S   #
-# # # # # # # # # # #
 
 def wait_for_all_delayed_jobs_to_run
   sleep(1)
@@ -159,18 +110,14 @@ def wait_for_all_delayed_jobs_to_run
   end
 end
 
-def setup_accessabilty
-  Capybara.default_driver = :selenium_chrome_headless
-end
-
 Before do
-  # Make the window larger in order to account for navbar larger collapse point
-  Capybara.page.current_window.resize_to(1200, 800)
+  Capybara.current_session.current_window.resize_to(1200, 800)
 
   Mongoid.default_client['users'].drop
   Mongoid.default_client['vendors'].drop
   Mongoid.default_client['products'].drop
   Mongoid.default_client['product_tests'].drop
+
   FactoryBot.create(:static_bundle)
   FactoryBot.create(:bundle)
 end
