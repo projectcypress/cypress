@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 CMS 2027 QRDA Category III
-Version 1.0 
+Version 1.1
 
     THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
     THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
@@ -32,10 +32,10 @@ Version 1.0
         
         Each type of conformance statement has three possible flavors:
         
-        - 	Simple statements are simply the conformance statement with no further qualifications.
+        -   Simple statements are simply the conformance statement with no further qualifications.
             For example: "SHALL contain exactly one [1..1] id."
         
-        - 	Compound statements have additional requirements, represented by one or more "such that" conformance sub-clauses presented beneath the main conformance statement. 
+        -   Compound statements have additional requirements, represented by one or more "such that" conformance sub-clauses presented beneath the main conformance statement. 
             These are also referred to as "such that" statements.
             For example: "SHALL contain exactly one[1..] id such that 
                              1) SHALL contain exactly one [1..1] root, 
@@ -46,7 +46,7 @@ Version 1.0
             Schematron assertion also includes testing for the "sub-sub-clauses".
             In the cases where one or more of a compound conformance sub-clauses have simple conformance statements under them, those are enforced as separate Schematron assertions.
         
-        - 	Guidance conformance statements are those that represent conformance requirements that cannot or need not be implemented in Schematron assertions. 
+        -   Guidance conformance statements are those that represent conformance requirements that cannot or need not be implemented in Schematron assertions. 
             For example: "If patient name was not provided at time of admission, then a value of UNK SHALL be used."
             Guidance conformance statements of any type (SHALL, SHOULD, MAY) are not enforced in the Schematron.
         
@@ -59,8 +59,7 @@ Version 1.0
                     a) SHALL contain exactly one [1..1] @value
         
         For the above example, the Schematron will have 4 assertions: One for A and one each for A.1, A.2 and A.2.i 
-        (where A.2.i is a compound conformance that includes the "such that" A.2.i.a sub-clause in its test.)	
-        
+        (where A.2.i is a compound conformance that includes the "such that" A.2.i.a sub-clause in its test.)   
         
         B) SHALL contain exactly one [1..1] id such that
             1) SHALL contain exactly one [1..1] @root
@@ -80,23 +79,21 @@ Version 1.0
         For the above example, the Schematron will have 1 assertion for C.3.i.  C is a MAY "such that" compound conformance statement and the Schematron does not implement any MAY conformances.
         However, C.3.i is not a "such that" sub-clause. It merits its own Schematron assertion because if an id/source exists (along with
         id/@root and id/@extension), then it SHALL contain a @value.
- 
- 
- 
-                
-    Changes made for the 2027 CMS QRDA Category III Schematron version 1.0:
+     
+    Changes made for the 2027 CMS QRDA Category III Schematron version 1.1:
     
         Templates
-            Added "Participant is ASM"  constraints in QRDA Category III Report CMS V11
+            Updated QRDA Category III Report - CMS version from V11 to V12 and updated the template extension from "2026-07-01" to "2026-12-01"
+            Removed Shared Savings Program Promoting Interoperability (SSP PI) information
             
         voc.xml
-            Added program names ASM_INDIV and ASM_GROUP
+            Removed program names SSP_PI_INDIV, SSP_PI_GROUP, & SSP_PI_APMENTITY
       
     The following IG templates are implemented in this schematron:
    
       Document templates
       
-          QRDA Category III Report CMS V11 *
+          QRDA Category III Report CMS V12 *
           QRDA Category III Report V5
           
       Section templates
@@ -104,7 +101,7 @@ Version 1.0
           Improvement Activity Section V3
           Measure Section
           Promoting Interoperability Section V3 
-          QRDA Category III Measure Section CMS V6 *
+          QRDA Category III Measure Section CMS V6
           QRDA Category III Measure Section V5
           
       Entry templates
@@ -136,12 +133,12 @@ Version 1.0
           Sex Supplemental Data Element - CMS
           Sex Supplemental Data Element V3
         
-     * templates updated for 2027
+     * templates updated for 2027 v1.1
      
      NOTE: Schematrons may be updated after initial publication to address stakeholder or policy requirements. 
      Be sure to revisit the eCQI Resource Center (https://ecqi.healthit.gov/) for updated resources prior to use. 
 
-Thu May 14 16:51:30 EDT 2026
+Thu Dec 17 16:51:30 EDT 2026
 -->
 <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns="urn:hl7-org:v3" xmlns:cda="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" xmlns:svs="urn:ihe:iti:svs:2008" xmlns:voc="http://www.lantanagroup.com/voc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <sch:ns prefix="voc" uri="http://www.lantanagroup.com/voc" />
@@ -376,19 +373,19 @@ Thu May 14 16:51:30 EDT 2026
     <!-- Removed the following 3 empty rules 04-29-2019 -->
     <!-- Following conformance numbers in the commented out rules below exist in base HL7 IG already -->
     <!-- 
-		<sch:rule id="Performance_Rate_for_Proportion_Measure_CMS-externalObservation-errors" context="cda:observation[cda:templateId[@root = '2.16.840.1.113883.10.20.27.3.25'][@extension = '2018-05-01']]/cda:reference/cda:externalObservation"> 
-			<sch:assert id="a-4526-19654-error" test="@classCode">This externalObservation SHALL contain exactly one [1..1] @classCode (CodeSystem: HL7ActClass urn:oid:2.16.840.1.113883.5.6) (CONF:4526-19654).</sch:assert>
-			<sch:assert id="a-4526-19655-error" test="count(cda:id)=1">This externalObservation SHALL contain exactly one [1..1] id (CONF:4526-19655).</sch:assert>
-			<sch:assert id="a-4526-19657-error" test="count(cda:code)=1">This externalObservation SHALL contain exactly one [1..1] code (CONF:4526-19657).</sch:assert>
-		</sch:rule>
-		<sch:rule id="Performance_Rate_for_Proportion_Measure_CMS-id-errors" context="cda:observation[cda:templateId[@root = '2.16.840.1.113883.10.20.27.3.25'][@extension = '2018-05-01']]/cda:reference/cda:externalObservation/cda:id">
-			<sch:assert id="a-4526-19656-error" test="@root">This id SHALL contain exactly one [1..1] @root (CONF:4526-19656).</sch:assert>
-		</sch:rule>
-		<sch:rule id="Performance_Rate_for_Proportion_Measure_CMS-externalObservation-code-errors" context="cda:observation[cda:templateId[@root = '2.16.840.1.113883.10.20.27.3.25'][@extension = '2018-05-01']]/cda:reference/cda:externalObservation/cda:code">
-			<sch:assert id="a-4526-19658-error" test="@code='NUMER'">This code SHALL contain exactly one [1..1] @code="NUMER" Numerator (CONF:4526-19658).</sch:assert>
-			<sch:assert id="a-4526-21180-error" test="@codeSystem='2.16.840.1.113883.5.4'">This code SHALL contain exactly one [1..1] @codeSystem="2.16.840.1.113883.5.4" (CodeSystem: ActCode urn:oid:2.16.840.1.113883.5.4) (CONF:4526-21180).</sch:assert>
-		</sch:rule>
-		-->
+        <sch:rule id="Performance_Rate_for_Proportion_Measure_CMS-externalObservation-errors" context="cda:observation[cda:templateId[@root = '2.16.840.1.113883.10.20.27.3.25'][@extension = '2018-05-01']]/cda:reference/cda:externalObservation"> 
+            <sch:assert id="a-4526-19654-error" test="@classCode">This externalObservation SHALL contain exactly one [1..1] @classCode (CodeSystem: HL7ActClass urn:oid:2.16.840.1.113883.5.6) (CONF:4526-19654).</sch:assert>
+            <sch:assert id="a-4526-19655-error" test="count(cda:id)=1">This externalObservation SHALL contain exactly one [1..1] id (CONF:4526-19655).</sch:assert>
+            <sch:assert id="a-4526-19657-error" test="count(cda:code)=1">This externalObservation SHALL contain exactly one [1..1] code (CONF:4526-19657).</sch:assert>
+        </sch:rule>
+        <sch:rule id="Performance_Rate_for_Proportion_Measure_CMS-id-errors" context="cda:observation[cda:templateId[@root = '2.16.840.1.113883.10.20.27.3.25'][@extension = '2018-05-01']]/cda:reference/cda:externalObservation/cda:id">
+            <sch:assert id="a-4526-19656-error" test="@root">This id SHALL contain exactly one [1..1] @root (CONF:4526-19656).</sch:assert>
+        </sch:rule>
+        <sch:rule id="Performance_Rate_for_Proportion_Measure_CMS-externalObservation-code-errors" context="cda:observation[cda:templateId[@root = '2.16.840.1.113883.10.20.27.3.25'][@extension = '2018-05-01']]/cda:reference/cda:externalObservation/cda:code">
+            <sch:assert id="a-4526-19658-error" test="@code='NUMER'">This code SHALL contain exactly one [1..1] @code="NUMER" Numerator (CONF:4526-19658).</sch:assert>
+            <sch:assert id="a-4526-21180-error" test="@codeSystem='2.16.840.1.113883.5.4'">This code SHALL contain exactly one [1..1] @codeSystem="2.16.840.1.113883.5.4" (CodeSystem: ActCode urn:oid:2.16.840.1.113883.5.4) (CONF:4526-21180).</sch:assert>
+        </sch:rule>
+        -->
   </sch:pattern>
   <sch:pattern id="QRDA_Category_III_Measure_Section-template-pattern-errors">
     <sch:rule id="QRDA_Category_III_Measure-template-errors" context="cda:section[cda:templateId[@root='2.16.840.1.113883.10.20.27.2.1'][@extension='2017-06-01']]">
@@ -403,27 +400,27 @@ Thu May 14 16:51:30 EDT 2026
   </sch:pattern>
   <sch:pattern id="QRDA_Category_III-template-pattern-errors">
     <sch:rule id="QRDA_Category_III_Report-template-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.1'][@extension='2020-12-01']]">
-      <!-- QRDA Cat III Report CMS V11 -->
-      <sch:assert id="a-CMS_1-error" test="count(cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01'])=1">SHALL contain exactly one [1..1] templateId (CONF:CMS_1) such that it SHALL contain exactly one [1..1] @root="2.16.840.1.113883.10.20.27.1.2" (CONF:CMS_2).SHALL contain exactly one [1..1] @extension="2026-07-01" (CONF:CMS_3).</sch:assert>
+      <!-- QRDA Cat III Report CMS V12 -->
+      <sch:assert id="a-CMS_1-error" test="count(cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01'])=1">SHALL contain exactly one [1..1] templateId (CONF:CMS_1) such that it SHALL contain exactly one [1..1] @root="2.16.840.1.113883.10.20.27.1.2" (CONF:CMS_2).SHALL contain exactly one [1..1] @extension="2026-12-01" (CONF:CMS_3).</sch:assert>
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="QRDA_Category_III_CMS-main-pattern-errors">
-    <sch:rule id="QRDA_Category_III_CMS-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]">
+    <sch:rule id="QRDA_Category_III_CMS-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]">
       <sch:assert id="a-5562-17238_C01-error" test="count(cda:confidentialityCode)=1">SHALL contain exactly one [1..1] confidentialityCode (CONF:5562-17238_C01).</sch:assert>
       <sch:assert id="a-5562-17239-error" test="count(cda:languageCode)=1">SHALL contain exactly one [1..1] languageCode (CONF:5562-17239).</sch:assert>
       <sch:assert id="a-CMS_7-error" test="count(cda:informationRecipient)=1">SHALL contain exactly one [1..1] informationRecipient (CONF:CMS_7).</sch:assert>
       <sch:assert id="a-5562-18170_C01-error" test="count(cda:documentationOf)=1">SHALL contain exactly one [1..1] documentationOf (CONF:5562-18170_C01).</sch:assert>
       <sch:assert id="a-5562-17217-error" test="count(cda:component)=1">SHALL contain exactly one [1..1] component (CONF:5562-17217).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-confidentialityCode-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:confidentialityCode">
+    <sch:rule id="QRDA_Category_III_CMS-confidentialityCode-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:confidentialityCode">
       <sch:assert id="a-CMS_4-error" test="@code='N'">This confidentialityCode SHALL contain exactly one [1..1] @code="N" Normal (CodeSystem: HL7Confidentiality urn:oid:2.16.840.1.113883.5.25) (CONF:CMS_4).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-languageCode-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:languageCode">
+    <sch:rule id="QRDA_Category_III_CMS-languageCode-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:languageCode">
       <sch:assert id="a-5562-19669_C01-error" test="@code='en'">This languageCode SHALL contain exactly one [1..1] @code="en" English (CodeSystem: Language urn:oid:2.16.840.1.113883.6.121) (CONF:5562-19669_C01).</sch:assert>
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="QRDA_Category_III_CMS-informationRecipient-pattern-errors">
-    <sch:rule id="QRDA_Category_III_CMS-informationRecipient-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:informationRecipient">
+    <sch:rule id="QRDA_Category_III_CMS-informationRecipient-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:informationRecipient">
       <!-- Set variable  $intendedRecipient-info = the intended recipient type -->
       <sch:let name="intendedRecipient-info" value="/cda:ClinicalDocument/cda:informationRecipient/cda:intendedRecipient/cda:id/@extension" />
       <!-- For debugging.. -->
@@ -434,26 +431,27 @@ Thu May 14 16:51:30 EDT 2026
       <sch:assert id="a-CMS_8-error" test="count(cda:intendedRecipient) = 1">This
                 informationRecipient SHALL contain exactly one [1..1] intendedRecipient
                 (CONF:CMS_8).</sch:assert>
-      <sch:assert id="a-CMS_141-error" test="not(contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info)) or (contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info) and count(../cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.5'][@extension = '2020-12-01']) &gt; 0)">If
+      <!-- 12-01-2026: Removed SSP_PI programs -->
+<!--      <sch:assert id="a-CMS_141-error" test="not(contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info)) or (contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info) and count(../cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.5'][@extension = '2020-12-01']) &gt; 0)">If
                 ClinicalDocument/informationRecipient/intendedRecipient/id/@extension="SSP_PI_INDIV"
                 or "SSP_PI_GROPU" or "SSP_PI_APMENTITY", then Promoting Interoperability Measure
-                Section (V3) SHALL be present (CONF:CMS_141).</sch:assert>
-      <sch:assert id="a-CMS_142-error" test="not(contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info)) or (contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info) and count(../cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.3'][@extension = '2025-05-01']) = 0 and count(../cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.4'][@extension = '2020-12-01']) = 0)">If
+                Section (V3) SHALL be present (CONF:CMS_141).</sch:assert>-->
+<!--      <sch:assert id="a-CMS_142-error" test="not(contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info)) or (contains('SSP_PI_INDIV SSP_PI_GROUP SSP_PI_APMENTITY', $intendedRecipient-info) and count(../cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.3'][@extension = '2025-05-01']) = 0 and count(../cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.4'][@extension = '2020-12-01']) = 0)">If
                 ClinicalDocument/informationRecipient/intendedRecipient/id/@extension="SSP_PI_INDIV"
                 or "SSP_PI_GROPU" or "SSP_PI_APMENTITY", then QRDA Category III Measure Section –
                 CMS (V6) and Improvement Activity Section (V3) SHALL NOT be present
-                (CONF:CMS_142).(CONF:CMS_142).</sch:assert>
+                (CONF:CMS_142).(CONF:CMS_142).</sch:assert>-->
       <!-- 05-13-2026: Added for ASM program-->
       <sch:assert id="a-CMS_167-error" test="not(contains('ASM_INDIV ASM_GROUP', $intendedRecipient-info)) or (contains('ASM_INDIV ASM_GROUP', $intendedRecipient-info) and count(../cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.3'][@extension = '2025-05-01']) &gt; 0)">If
                 ClinicalDocument/informationRecipient/intendedRecipient/id/@extension="ASM_INDIV" or
                 "ASM_GROUP", then QRDA Category III Measure Section – CMS (V6) SHALL be present
                 (CONF:CMS_167).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-informationRecipient-intendedRecipient-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:informationRecipient/cda:intendedRecipient">
+    <sch:rule id="QRDA_Category_III_CMS-informationRecipient-intendedRecipient-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:informationRecipient/cda:intendedRecipient">
       <sch:assert id="a-CMS_9-error" test="count(cda:id) = 1">This intendedRecipient SHALL
                 contain exactly one [1..1] id (CONF:CMS_9).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-informationRecipient-intendedRecipient-id-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:informationRecipient/cda:intendedRecipient/cda:id">
+    <sch:rule id="QRDA_Category_III_CMS-informationRecipient-intendedRecipient-id-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:informationRecipient/cda:intendedRecipient/cda:id">
       <sch:assert id="a-CMS_10-error" test="@root = '2.16.840.1.113883.3.249.7'">This id SHALL
                 contain exactly one [1..1] @root="2.16.840.1.113883.3.249.7" CMS Program
                 (CONF:CMS_10).</sch:assert>
@@ -464,29 +462,29 @@ Thu May 14 16:51:30 EDT 2026
   </sch:pattern>
   <sch:pattern id="QRDA_Category_III_CMS-particpiant-pattern-errors">
     <!-- Particpant as device CMS EHR Certification ID (typeCode = DEV) -->
-    <sch:rule id="QRDA_Category_III_CMS-participant-DEV-associatedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:participant[@typeCode='DEV']/cda:associatedEntity">
+    <sch:rule id="QRDA_Category_III_CMS-participant-DEV-associatedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:participant[@typeCode='DEV']/cda:associatedEntity">
       <sch:assert id="a-CMS_88-error" test="@classCode='RGPR'">This associatedEntity SHALL contain exactly one [1..1] @classCode="RGPR" regulated product (CONF: CMS_88).</sch:assert>
       <sch:assert id="a-CMS_89-error" test="count(cda:id)=1">This associatedEntity SHALL contain exactly one [1..1] id (CONF: CMS_89).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-participant-DEV-associatedEntity-id-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:participant[@typeCode='DEV']/cda:associatedEntity/cda:id">
+    <sch:rule id="QRDA_Category_III_CMS-participant-DEV-associatedEntity-id-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:participant[@typeCode='DEV']/cda:associatedEntity/cda:id">
       <sch:assert id="a-CMS_90-error" test="@root='2.16.840.1.113883.3.2074.1'">This id SHALL contain exactly one [1..1] @root="2.16.840.1.113883.3.2074.1" CMS EHR Certification ID (CONF: CMS_90).</sch:assert>
       <sch:assert id="a-CMS_91-error" test="@extension">This id SHALL contain exactly one [1..1] @extension (CONF: CMS_91). Note: The value of @extension is the CMS EHR Certification ID, which must be 15 alpha numeric characters in length.</sch:assert>
     </sch:rule>
     <!-- Participant is MVP (typeCode = TRC) -->
-    <sch:rule id="QRDA_Category_III_CMS-participant-TRC-associatedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:participant[@typeCode='TRC']/cda:associatedEntity">
+    <sch:rule id="QRDA_Category_III_CMS-participant-TRC-associatedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:participant[@typeCode='TRC']/cda:associatedEntity">
       <sch:assert id="a-CMS_121-error" test="@classCode='PROG'">This associatedEntity SHALL contain exactly one [1..1] @classCode="PROG" program eligible (CodeSystem: HL7RoleClass urn:oid:2.16.840.1.113883.5.110) (CONF:CMS_121).</sch:assert>
       <sch:assert id="a-CMS_122-error" test="count(cda:id)=1">This associatedEntity SHALL contain exactly one [1..1] id (CONF:CMS_122).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-participant-TRC-associatedEntity-id-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:participant[@typeCode='TRC']/cda:associatedEntity/cda:id">
+    <sch:rule id="QRDA_Category_III_CMS-participant-TRC-associatedEntity-id-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:participant[@typeCode='TRC']/cda:associatedEntity/cda:id">
       <sch:assert id="a-CMS_123-error" test="@root='2.16.840.1.113883.3.249.5.6'">This id SHALL contain exactly one [1..1] @root="2.16.840.1.113883.3.249.5.6" MIPS Value Pathway (CONF:CMS_123).</sch:assert>
       <sch:assert id="a-CMS_124-error" test="@extension">This id SHALL contain exactly one [1..1] @extension (CONF:CMS_124).</sch:assert>
     </sch:rule>
     <!-- Participant is ASM (typeCode = IND) added for 2027 -->
-    <sch:rule id="QRDA_Category_III_CMS-participant-ASM-associatedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:participant[@typeCode='IND']/cda:associatedEntity">
+    <sch:rule id="QRDA_Category_III_CMS-participant-ASM-associatedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:participant[@typeCode='IND']/cda:associatedEntity">
       <sch:assert id="a-CMS_163-error" test="@classCode='PROG'">This associatedEntity SHALL contain exactly one [1..1] @classCode="PROG" program eligible (CodeSystem: HL7RoleClass urn:oid:2.16.840.1.113883.5.110) (CONF:CMS_163).</sch:assert>
       <sch:assert id="a-CMS_164-error" test="count(cda:id)=1">This associatedEntity SHALL contain exactly one [1..1] id (CONF:CMS_164).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-participant-ASM-associatedEntity-id-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-07-01']]/cda:participant[@typeCode='IND']/cda:associatedEntity/cda:id">
+    <sch:rule id="QRDA_Category_III_CMS-participant-ASM-associatedEntity-id-errors" context="cda:ClinicalDocument[cda:templateId[@root='2.16.840.1.113883.10.20.27.1.2'][@extension='2026-12-01']]/cda:participant[@typeCode='IND']/cda:associatedEntity/cda:id">
       <sch:assert id="a-CMS_165-error" test="@root='2.16.840.1.113883.3.249.5.8'">This id SHALL contain exactly one [1..1] @root="2.16.840.1.113883.3.249.5.8" ASM Cohort (CONF:CMS_165).</sch:assert>
       <sch:assert id="a-CMS_166-error" test="@extension">This id SHALL contain exactly one [1..1] @extension (CONF:CMS_166).</sch:assert>
     </sch:rule>
@@ -494,7 +492,7 @@ Thu May 14 16:51:30 EDT 2026
   <sch:pattern id="QRDA_Category_III_CMS-documentationOf-pattern-errors">
     <!-- Set variable  $intendedRecipient-DocOf = the intended recipient type CMS Program Name (MIPS_INDIV etc...) See: 2.16.840.1.113883.3.249.14.101 in voc.xml. -->
     <sch:let name="intendedRecipient-DocOf" value="/cda:ClinicalDocument/cda:informationRecipient/cda:intendedRecipient/cda:id/@extension" />
-    <sch:rule id="QRDA_Category_III_CMS-documentationOf-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:documentationOf">
+    <sch:rule id="QRDA_Category_III_CMS-documentationOf-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:documentationOf">
       <!-- For debugging.. -->
       <!--
             <sch:report id="r-RCP" test="1 = 1">intendedRecipient = <sch:value-of select="$intendedRecipient-DocOf"/></sch:report>
@@ -506,7 +504,7 @@ Thu May 14 16:51:30 EDT 2026
     <!-- Documentation of Service Event rules  -->
     <!-- Schematron variable 'intendedRecipient-DocOf' is set at the beginning of this pattern -->
     <!-- Service event will have one performer in MIPS reporting -->
-    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:documentationOf/cda:serviceEvent">
+    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:documentationOf/cda:serviceEvent">
       <sch:let name="APMnoNPICount" value="count(cda:performer/cda:assignedEntity/cda:representedOrganization[count(cda:id[@root = '2.16.840.1.113883.3.249.5.4'][@extension]) = 1 and count(../cda:id[@root = '2.16.840.1.113883.4.6'][@nullFlavor]) = 1])" />
       <sch:let name="TINnoNPICount" value="count(cda:performer/cda:assignedEntity/cda:representedOrganization[count(cda:id[@root = '2.16.840.1.113883.4.2'][@extension]) = 1 and count(../cda:id[@root = '2.16.840.1.113883.4.6'][@nullFlavor]) = 1])" />
       <sch:let name="TINandNPICount" value="count(cda:performer/cda:assignedEntity/cda:representedOrganization[count(cda:id[@root = '2.16.840.1.113883.4.2'][@extension]) = 1 and count(../cda:id[@root = '2.16.840.1.113883.4.6'][@extension]) = 1])" />
@@ -548,13 +546,13 @@ Thu May 14 16:51:30 EDT 2026
                 (CONF:5562-18173).</sch:assert>
       <sch:assert id="a-5562-18171_C01-ASMGROUP-performer-error" test="$intendedRecipient-DocOf != 'ASM_GROUP' or ($intendedRecipient-DocOf = 'ASM_GROUP' and count(cda:performer) &gt;=1)">For ASM Group reporting, serviceEvent must contain at least one [1..*] performer (CONF:5562-18173).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-performer-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:documentationOf/cda:serviceEvent/cda:performer">
+    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-performer-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:documentationOf/cda:serviceEvent/cda:performer">
       <sch:assert id="a-5562-18176-error" test="count(cda:assignedEntity) = 1">Such performers
                 SHALL contain exactly one [1..1] assignedEntity (CONF:5562-18176).</sch:assert>
     </sch:rule>
     <!-- ServiceEvent Performer has an assigned entity, with rules about what IDs are allowed depending on the reporting type: MIPS, etc. -->
     <!-- Schematron variable 'intendedRecipient-DocOf' is set at the beginning of this pattern -->
-    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-performer-assignedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:documentationOf/cda:serviceEvent/cda:performer/cda:assignedEntity">
+    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-performer-assignedEntity-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:documentationOf/cda:serviceEvent/cda:performer/cda:assignedEntity">
       <!-- There are some specific rules about how non-NPI ids should be formatted, depending on reporting type. -->
       <sch:assert id="a-5562-18177_C01-error" test="count(cda:id[@root = '2.16.840.1.113883.4.6']) = 1">This assignedEntity SHALL
                 contain exactly one [1..1] id (CONF:5562-18177_C01) such that it SHALL contain
@@ -573,7 +571,7 @@ Thu May 14 16:51:30 EDT 2026
                 assignedEntity SHALL contain exactly one [1..1] representedOrganization
                 (CONF:5562-18180).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-performer-assignedEntity-reprresentedOrganization-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:documentationOf/cda:serviceEvent/cda:performer/cda:assignedEntity/cda:representedOrganization">
+    <sch:rule id="QRDA_Category_III_CMS-documentationOf-serviceEvent-performer-assignedEntity-reprresentedOrganization-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:documentationOf/cda:serviceEvent/cda:performer/cda:assignedEntity/cda:representedOrganization">
       <sch:let name="NPI-Count" value="count(../cda:id[@root = '2.16.840.1.113883.4.6'][@extension])" />
       <sch:let name="TIN-Count" value="count(cda:id[@root = '2.16.840.1.113883.4.2'][@extension])" />
       <sch:let name="VIRTUAL-GROUP-ID-Count" value="count(cda:id[@root = '2.16.840.1.113883.3.249.5.2'][@extension])" />
@@ -607,9 +605,10 @@ Thu May 14 16:51:30 EDT 2026
       <!-- 05-13-2026: Added for ASM group (ASM_GROUP) reporting must contain exactly one performer, which contains one TIN and NPIs for each ASM participant within the group.-->
       <sch:assert id="a-5562-18177_C01-ASMGROUP-assignedEntity-error" test="$intendedRecipient-DocOf != 'ASM_GROUP' or ($intendedRecipient-DocOf = 'ASM_GROUP' and $TIN-Count = 1 and $NPI-Count &gt;= 1)">ASM group (ASM_GROUP) reporting must contain exactly one performer, which contains
                 one TIN and one NPI. (CONF:5562-18177_C01).</sch:assert>
-      <sch:assert id="a-CMS_82-error" test="not(contains('MIPS_GROUP MIPS_APP1_GROUP APP_PLUS_GROUP SSP_PI_GROUP', $intendedRecipient-DocOf)) or (contains('MIPS_GROUP MIPS_APP1_GROUP APP_PLUS_GROUP SSP_PI_GROUP', $intendedRecipient-DocOf) and $TIN-Count = 1)">If
+      <!-- 12-01-2026: Removed SSP_PI programs -->
+      <sch:assert id="a-CMS_82-error" test="not(contains('MIPS_GROUP MIPS_APP1_GROUP APP_PLUS_GROUP', $intendedRecipient-DocOf)) or (contains('MIPS_GROUP MIPS_APP1_GROUP APP_PLUS_GROUP', $intendedRecipient-DocOf) and $TIN-Count = 1)">If
                 ClinicalDocument/informationRecipient/intendedRecipient/id/@extension="MIPS_GROUP"
-                or “MIPS_APP1_GROUP" or "APP_PLUS_GROUP" or "SSP_PI_GROUP", then this
+                or “MIPS_APP1_GROUP" or "APP_PLUS_GROUP", then this
                 representedOrganization SHALL contain one [1..1] id such that it, SHALL be the
                 group's TIN (CONF:CMS_82).</sch:assert>
       <sch:assert id="a-CMS_83-error" test="($intendedRecipient-DocOf != 'MIPS_VIRTUALGROUP') or (($intendedRecipient-DocOf = 'MIPS_VIRTUALGROUP') and $VIRTUAL-GROUP-ID-Count = 1)">If
@@ -617,16 +616,17 @@ Thu May 14 16:51:30 EDT 2026
                 then this representedOrganization SHALL contain one [1..1] id such that it, SHALL be
                 the virtual group's Virtual Group Identifier (CONF:CMS_83).</sch:assert>
       <!-- CMS_109 APM Entity Identifier rules -->
-      <sch:assert id="a-CMS_109-MIPS-APM-error" test="not(contains('MIPS_APMENTITY MIPS_APP1_APMENTITY APP_PLUS_APMENTITY SSP_PI_APMENTITY', $intendedRecipient-DocOf)) or (contains('MIPS_APMENTITY MIPS_APP1_APMENTITY APP_PLUS_APMENTITY SSP_PI_APMENTITY', $intendedRecipient-DocOf) and $APMENTITY-ID-Count = 1)">If
+      <!-- 12-01-2026: Removed SSP_PI programs -->
+      <sch:assert id="a-CMS_109-MIPS-APM-error" test="not(contains('MIPS_APMENTITY MIPS_APP1_APMENTITY APP_PLUS_APMENTITY', $intendedRecipient-DocOf)) or (contains('MIPS_APMENTITY MIPS_APP1_APMENTITY APP_PLUS_APMENTITY', $intendedRecipient-DocOf) and $APMENTITY-ID-Count = 1)">If
                 ClinicalDocument/informationRecipient/intendedRecipient/id/@extension="MIPS_APMENTITY"
-                or "MIPS_APP1_APMENTITY" or "APP_PLUS_APMENTITY" or "SSP_PI_APMENTITY", then this
+                or "MIPS_APP1_APMENTITY" or "APP_PLUS_APMENTITY", then this
                 representedOrganization SHALL contain one [1..1] id such that it, SHALL be the APM
                 Entity’s APM Entity identifier (CONF:CMS_109).</sch:assert>
       <!-- CMS_112 TIN rules -->
       <!-- 05-13-2026 updated for ASM_INDIV-->
-      <sch:assert id="a-CMS_112-MIPS-IND-error" test="not(contains('MIPS_INDIV MIPS_APP1_INDIV APP_PLUS_INDIV SSP_PI_INDIV ASM_INDIV', $intendedRecipient-DocOf)) or (contains('MIPS_INDIV MIPS_APP1_INDIV APP_PLUS_INDIV SSP_PI_INDIV ASM_INDIV', $intendedRecipient-DocOf) and $TIN-Count = 1)">If
+      <sch:assert id="a-CMS_112-MIPS-IND-error" test="not(contains('MIPS_INDIV MIPS_APP1_INDIV APP_PLUS_INDIV ASM_INDIV', $intendedRecipient-DocOf)) or (contains('MIPS_INDIV MIPS_APP1_INDIV APP_PLUS_INDIV ASM_INDIV', $intendedRecipient-DocOf) and $TIN-Count = 1)">If
                 ClinicalDocument/informationRecipient/intendedRecipient/id/@extension="MIPS_INDIV"
-                or "MIPS_APP1_INDIV" or "APP_PLUS_INDIV" or "SSP_PI_INDIV" or ASM_INDIV, then this
+                or "MIPS_APP1_INDIV" or "APP_PLUS_INDIV" or ASM_INDIV, then this
                 representedOrganization SHALL contain one [1..1] id such that it, SHALL be the
                 practitioner’s TIN (CONF:CMS_112).</sch:assert>
       <sch:assert id="a-CMS_114-error" test="($intendedRecipient-DocOf != 'MIPS_SUBGROUP') or (($intendedRecipient-DocOf = 'MIPS_SUBGROUP') and $SUBGROUP-ID-Count = 1)">If
@@ -636,16 +636,16 @@ Thu May 14 16:51:30 EDT 2026
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="QRDA_Category_III_CMS-component-pattern-errors">
-    <sch:rule id="QRDA_Category_III_CMS-component-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:component">
+    <sch:rule id="QRDA_Category_III_CMS-component-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:component">
       <sch:assert id="a-5562-17235-error" test="count(cda:structuredBody) = 1">This component
                 SHALL contain exactly one [1..1] structuredBody (CONF:5562-17235).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-component-structuredBody-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:component/cda:structuredBody">
+    <sch:rule id="QRDA_Category_III_CMS-component-structuredBody-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:component/cda:structuredBody">
       <sch:assert id="a-5562-21394_C01-error" test="count(cda:component[count(cda:section[cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.3'][@extension = '2025-05-01']]) = 1]) = 1 or count(cda:component[count(cda:section[cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.4'][@extension = '2020-12-01']]) = 1]) = 1 or count(cda:component[count(cda:section[cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.5'][@extension = '2020-12-01']]) = 1]) = 1">This structuredBody SHALL contain at least a QRDA Category III Measure Section -
                 CMS (V6), or an Improvement Activity Section (V3), or a Promoting Interoperability
                 Section (V3) (CONF:5562-21394_C01).</sch:assert>
     </sch:rule>
-    <sch:rule id="QRDA_Category_III_CMS-component-structuredBody-CertID-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-07-01']]/cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.3']">
+    <sch:rule id="QRDA_Category_III_CMS-component-structuredBody-CertID-errors" context="cda:ClinicalDocument[cda:templateId[@root = '2.16.840.1.113883.10.20.27.1.2'][@extension = '2026-12-01']]/cda:component/cda:structuredBody/cda:component/cda:section/cda:templateId[@root = '2.16.840.1.113883.10.20.27.2.3']">
       <sch:assert id="a-CMS_140-error" test="count(../../../../../cda:participant/cda:associatedEntity/cda:id[@root = '2.16.840.1.113883.3.2074.1'][@extension]) = 1">If
                 ClinicalDocument/component/structuredBody/component/section/templateId/@root="2.16.840.1.113883.10.20.27.2.3"
                 is present, then this ClinicalDocument SHALL contain one participant such that it,
@@ -939,14 +939,14 @@ Thu May 14 16:51:30 EDT 2026
   </sch:pattern>
   <sch:pattern id="Postal_Code_Supplemental_Data_Element_V2-pattern-extension-check">
     <sch:rule id="Postal_Code_Supplemental_Data_Element_V2-extension-check" context="cda:observation/cda:templateId[@root='2.16.840.1.113883.10.20.27.3.10']">
-      <sch:assert id="a-3259-18211-extension-error" test="@extension='2016-09-01'">SHALL contain exactly one [1..1] templateId (CONF:3259-18211) such that it	SHALL contain exactly one [1..1] @root="2.16.840.1.113883.10.20.27.3.10" (CONF:3259-18212).	SHALL contain exactly one [1..1] @extension="2016-09-01" (CONF:3259-21446).</sch:assert>
+      <sch:assert id="a-3259-18211-extension-error" test="@extension='2016-09-01'">SHALL contain exactly one [1..1] templateId (CONF:3259-18211) such that it   SHALL contain exactly one [1..1] @root="2.16.840.1.113883.10.20.27.3.10" (CONF:3259-18212). SHALL contain exactly one [1..1] @extension="2016-09-01" (CONF:3259-21446).</sch:assert>
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="Postal_Code_Supplemental_Data_Element_V2-pattern-errors">
     <sch:rule id="Postal_Code_Supplemental_Data_Element_V2-errors" context="cda:observation[cda:templateId[@root='2.16.840.1.113883.10.20.27.3.10'][@extension='2016-09-01']]">
       <sch:assert id="a-3259-18209-error" test="@classCode='OBS'">SHALL contain exactly one [1..1] @classCode="OBS" (CodeSystem: HL7ActClass urn:oid:2.16.840.1.113883.5.6 STATIC) (CONF:3259-18209).</sch:assert>
       <sch:assert id="a-3259-18210-error" test="@moodCode='EVN'">SHALL contain exactly one [1..1] @moodCode="EVN" (CodeSystem: ActMood urn:oid:2.16.840.1.113883.5.1001 STATIC) (CONF:3259-18210).</sch:assert>
-      <sch:assert id="a-3259-18211-error" test="count(cda:templateId[@root='2.16.840.1.113883.10.20.27.3.10'][@extension='2016-09-01'])=1">SHALL contain exactly one [1..1] templateId (CONF:3259-18211) such that it	SHALL contain exactly one [1..1] @root="2.16.840.1.113883.10.20.27.3.10" (CONF:3259-18212).	SHALL contain exactly one [1..1] @extension="2016-09-01" (CONF:3259-21446).</sch:assert>
+      <sch:assert id="a-3259-18211-error" test="count(cda:templateId[@root='2.16.840.1.113883.10.20.27.3.10'][@extension='2016-09-01'])=1">SHALL contain exactly one [1..1] templateId (CONF:3259-18211) such that it   SHALL contain exactly one [1..1] @root="2.16.840.1.113883.10.20.27.3.10" (CONF:3259-18212). SHALL contain exactly one [1..1] @extension="2016-09-01" (CONF:3259-21446).</sch:assert>
       <sch:assert id="a-3259-18213-error" test="count(cda:code)=1">SHALL contain exactly one [1..1] code (CONF:3259-18213).</sch:assert>
       <sch:assert id="a-3259-18100-error" test="count(cda:statusCode)=1">SHALL contain exactly one [1..1] statusCode (CONF:3259-18100).</sch:assert>
       <sch:assert id="a-3259-18215-error" test="count(cda:value[@xsi:type='ST'])=1">SHALL contain exactly one [1..1] value with @xsi:type="ST" (CONF:3259-18215).</sch:assert>
