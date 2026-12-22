@@ -82,25 +82,23 @@ module Cypress
     end
 
     def scoop_and_filter_data_element_fields(data_element)
+      array_code_fields = %w[diagnoses facilityLocations]
+
       # Iterate through each field to see coded fields include relevant codes
-      data_element.fields.keys.each do |field_name|
-        next if data_element[field_name].nil?
+      data_element.fields.each do |field_name, field_def|
+        value = data_element[field_name]
+        next if value.nil?
 
-        # Diagnoses and Facility Locations are unique because they are arrays
-        if field_name == 'diagnoses'
-          data_element.diagnoses.keep_if do |diagnosis|
-            relevant_code?(diagnosis.code)
-          end
-          data_element.diagnoses = nil if data_element.diagnoses.blank?
-        elsif field_name == 'facilityLocations'
-          data_element.facilityLocations.keep_if do |facility_location|
-            relevant_code?(facility_location.code)
-          end
-          data_element.facilityLocations = nil if data_element.facilityLocations.blank?
+        if array_code_fields.include?(field_name)
+          value.keep_if { |item| relevant_code?(item.code) }
+          data_element[field_name] = nil if value.blank?
+          next
         end
-        next unless data_element.fields[field_name].type == QDM::Code
 
-        data_element[field_name] = nil unless relevant_code?(data_element[field_name])
+        next unless field_def.type == QDM::Code
+        next if field_name == 'negationRationale'
+
+        data_element[field_name] = nil unless relevant_code?(value)
       end
     end
 
