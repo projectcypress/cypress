@@ -19,9 +19,9 @@ gem 'bson'
 gem 'mustache'
 ## gem 'os'
 
-gem 'cqm-models', '~> 4.2.0'
+gem 'cqm-models', git: 'https://github.com/projecttacoma/cqm-models', branch: 'security_fix_mongoose_upgrade'
 gem 'cqm-parsers', git: 'https://github.com/projecttacoma/cqm-parsers', branch: 'update_rubyzip'
-gem 'cqm-reports', git: 'https://github.com/projecttacoma/cqm-reports', branch: 'duplicate_keys'
+gem 'cqm-reports', git: 'https://github.com/projecttacoma/cqm-reports', branch: '2027_cat_3_update'
 gem 'cqm-validators', '~> 4.0.6'
 
 # # Use faker to generate addresses

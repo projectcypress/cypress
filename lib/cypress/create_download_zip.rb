@@ -48,6 +48,10 @@ module Cypress
 
     def self.add_execution_data(zip, product_test, options, folder_name)
       product_test.tasks.each do |task|
+        c3_task_types = %w[C3Cat1Task C3Cat3Task C3ChecklistTask Cat3FilterTask MultiMeasureCat3Task]
+        # C3 Task uploads don't need to be added if a C1 or C2 task also exist.
+        next if product_test.tasks.size > 1 && c3_task_types.include?(task._type)
+
         most_recent_execution = task.most_recent_execution
         next unless most_recent_execution
 
